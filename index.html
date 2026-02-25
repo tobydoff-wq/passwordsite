@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Passwortgeschützter Link</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding-top: 50px; background-color: #f4f4f4; }
+  input { padding: 8px; font-size: 16px; }
+  button { padding: 8px 16px; font-size: 16px; margin-left: 10px; cursor: pointer; }
+  .error { color: red; margin-top: 10px; }
+  h1 { color: #333; }
+</style>
+</head>
+<body>
+
+<h1>Passwort eingeben</h1>
+<input type="password" id="pw" placeholder="Passwort">
+<button onclick="checkPassword()">Los</button>
+<div class="error" id="error"></div>
+
+<script>
+const password = "specialguest"; // Passwort
+const redirectURL = "https://image2url.com/r2/default/images/1772018558873-58de418d-4ac5-480f-9eac-df3fdbefe005.png"; 
+
+function checkPassword() {
+  const input = document.getElementById("pw").value;
+  if(input === password){
+    window.location.href = redirectURL;
+  } else {
+    document.getElementById("error").innerText = "Falsches Passwort!";
+  }
+}
+</script>
+
+</body>
+</html>
